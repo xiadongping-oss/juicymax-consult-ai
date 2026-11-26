@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F7F7F8;
+  --surface-card: #FFFFFF;
+  --ink-primary: #171413;
+  --brand-blush: #FADEE4;
+  --brand-rose: #D44D70;
+  --border-subtle: rgba(23, 20, 19, 0.08);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* BoardUI 极简现代卡片与按钮系统 */
+.ui-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(23, 20, 19, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.ui-btn-primary {
+  background-color: #171413;
+  color: #FFFFFF;
+  border-radius: 10px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.ui-btn-primary:hover:not(:disabled) {
+  background-color: #2A2523;
+}
+
+.ui-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ui-btn-secondary {
+  background-color: #FFFFFF;
+  color: #3F3F46;
+  border: 1px solid rgba(23, 20, 19, 0.12);
+  border-radius: 10px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.ui-btn-secondary:hover:not(:disabled) {
+  background-color: #FAFAFA;
+  border-color: rgba(23, 20, 19, 0.22);
+}
+
+.ui-btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ui-segment-track {
+  background-color: rgba(23, 20, 19, 0.045);
+  border: 1px solid rgba(23, 20, 19, 0.05);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(23, 20, 19, 0.14);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(23, 20, 19, 0.28);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@keyframes transcript-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 77, 112, 0.35);
+    background-color: #FDF2F5;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(212, 77, 112, 0.1);
+    background-color: #FCE8EE;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 77, 112, 0);
+  }
+}
+
+.transcript-highlight-pulse {
+  animation: transcript-pulse 1.8s ease-out 2;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
